@@ -1,6 +1,6 @@
 const Article = require('../models/Article');
 
-// Créer un nouvel article
+// Créer un article
 exports.createArticle = async (req, res) => {
     try {
         const { title, content, imageUrl, redirectUrl } = req.body;

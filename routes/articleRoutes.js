@@ -27,7 +27,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Créer un nouvel article (protégé par clé)
+// Créer un nouvel article (protégé)
 router.post('/', requireOrigin, requireAdmin, async (req, res) => {
   try {
     const { title, content, imageUrl, redirectUrl } = req.body;
@@ -41,7 +41,7 @@ router.post('/', requireOrigin, requireAdmin, async (req, res) => {
   }
 });
 
-// Supprimer un article (protégé par clé)
+// Supprimer un article (protégé)
 router.delete('/:id', requireOrigin, requireAdmin, async (req, res) => {
   try {
     const deleted = await Article.findByIdAndDelete(req.params.id);
