@@ -41,6 +41,22 @@ router.post('/', requireOrigin, requireAdmin, async (req, res) => {
   }
 });
 
+// Modifier un article (protégé, champs explicitement autorisés)
+router.put('/:id', requireOrigin, requireAdmin, async (req, res) => {
+  if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(400).json({message:'Identifiant invalide'});
+  const { title, content, imageUrl = '', redirectUrl = '' } = req.body || {};
+  if (![title,content].every(x=>typeof x==='string' && x.trim()) || title.length>300 || content.length>200000 || ![imageUrl,redirectUrl].every(x=>x==='' || (typeof x==='string' && x.length<=2048 && /^https?:\/\//i.test(x)))) return res.status(400).json({message:'Article invalide'});
+  try {
+    const article = await Article.findByIdAndUpdate(req.params.id,
+      { $set: { title, content, imageUrl, redirectUrl } },
+      { new: true, runValidators: true });
+    if (!article) return res.status(404).json({message:'Article non trouvé'});
+    res.json(article);
+  } catch (error) {
+    res.status(500).json({message:'Erreur lors de la modification de l’article'});
+  }
+});
+
 // Supprimer un article (protégé)
 router.delete('/:id', requireOrigin, requireAdmin, async (req, res) => {
   try {
