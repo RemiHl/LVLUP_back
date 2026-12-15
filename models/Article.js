@@ -2,6 +2,9 @@ const mongoose = require('mongoose');
 
 const articleSchema = new mongoose.Schema(
     {
+        type: { type: String, enum: ['news', 'weekly'], default: 'news' },
+        weekStart: { type: String, default: null },
+        weekEnd: { type: String, default: null },
         title: {
         type: String,
         required: [true, 'Le titre est requis'],

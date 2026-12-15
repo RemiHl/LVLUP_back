@@ -8,7 +8,7 @@ test('PUT article: origin, session, validation, allowed fields and missing artic
  const origin='https://example.test'; process.env.FRONTEND_ORIGINS=origin;
  Session.exists=async()=>true;
  let calls=0, missing=false;
- Article.findByIdAndUpdate=async(id,update,options)=>{calls++;assert.deepEqual(Object.keys(update.$set).sort(),['content','imageUrl','redirectUrl','title']);assert.equal(options.runValidators,true);return missing?null:{_id:id,createdAt:'2025-01-01',...update.$set};};
+ Article.findByIdAndUpdate=async(id,update,options)=>{calls++;assert.deepEqual(Object.keys(update.$set).sort(),['content','imageUrl','redirectUrl','title','type','weekEnd','weekStart']);assert.equal(options.runValidators,true);return missing?null:{_id:id,createdAt:'2025-01-01',...update.$set};};
  const app=express();app.use(express.json());app.use('/articles',require('../routes/articleRoutes'));
  const server=app.listen(0,'127.0.0.1');
  try {
